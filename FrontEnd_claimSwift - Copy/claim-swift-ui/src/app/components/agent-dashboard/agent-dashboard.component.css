@@ -1,0 +1,330 @@
+.agent-dashboard-container {
+  min-height: 100vh;
+  background: #f8f9fa;
+}
+
+/* Top bar */
+.navbar {
+  background: white;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Dashboard Layout */
+.dashboard-content {
+  padding: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Card styling */
+.card {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.card-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 8px 8px 0 0;
+  font-weight: bold;
+}
+
+.card-header h3 {
+  margin: 0;
+}
+
+.card-body {
+  padding: 30px;
+}
+
+/* Section styling */
+.section {
+  margin-bottom: 30px;
+}
+
+.section h5 {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 10px;
+}
+
+/* Table styling */
+.table {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+.table thead {
+  background: #dc3545;
+  color: white;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+.table tbody tr:hover {
+  background: #f3f3f3;
+}
+
+/* Badge Styles */
+.badge {
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  color: white;
+}
+
+.badge-success { background: #28a745; }
+.badge-danger { background: #dc3545; }
+.badge-warning { background: #ffc107; color: #333; }
+.badge-secondary { background: #6c757d; }
+
+/* File preview styling */
+.file-preview {
+  background: #f5f5f5;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.file-preview h6 {
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.image-container {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.image-container img {
+  display: block;
+}
+
+.pdf-container {
+  background: white;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+/* Parts list styling */
+.parts-list {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.part-row {
+  margin-bottom: 15px;
+}
+
+.part-row .row {
+  margin-bottom: 0;
+}
+
+.form-control {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.form-control:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+/* Button styling */
+.btn {
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: #007bff;
+  border: 1px solid #007bff;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #0056b3;
+  border-color: #0056b3;
+}
+
+.btn-success {
+  background: #28a745;
+  border: 1px solid #28a745;
+  color: white;
+}
+
+.btn-success:hover {
+  background: #218838;
+  border-color: #218838;
+}
+
+.btn-danger {
+  background: #dc3545;
+  border: 1px solid #dc3545;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #c82333;
+  border-color: #c82333;
+}
+
+.btn-secondary {
+  background: #6c757d;
+  border: 1px solid #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #5a6268;
+  border-color: #5a6268;
+}
+
+.btn-info {
+  background: #17a2b8;
+  border: 1px solid #17a2b8;
+  color: white;
+}
+
+.btn-info:hover {
+  background: #138496;
+  border-color: #138496;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.btn-lg {
+  padding: 12px 24px;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+/* Alerts */
+.alert {
+  padding: 15px 20px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.alert-success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.alert-danger {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.alert-warning {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.alert-info {
+  background: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-content {
+    padding: 15px;
+  }
+  
+  .card-body {
+    padding: 15px;
+  }
+  
+  .part-row .row .col-md-7,
+  .part-row .row .col-md-4,
+  .part-row .row .col-md-1 {
+    margin-bottom: 10px;
+  }
+  
+  .btn-lg {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
+
+/* Claim details card */
+.claim-details-card {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.badge-danger { background: #dc3545; }
+.badge-warning { background: #ffc107; color: black; }
+.badge-secondary { background: #6c757d; }
+
+/* Buttons */
+.btn {
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #b02a37;
+}
+
+/* Select Dropdown */
+.form-select {
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: #dc3545;
+  box-shadow: 0 0 5px rgba(220,53,69,0.3);
+}
+
+/* Alert Box */
+.alert {
+  background: #ffe5e5;
+  color: #b71c1c;
+  padding: 12px;
+  border-radius: 6px;
+  margin: 10px 0;
+  text-align: center;
+}

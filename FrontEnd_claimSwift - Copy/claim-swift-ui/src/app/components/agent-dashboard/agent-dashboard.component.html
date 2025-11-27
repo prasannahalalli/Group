@@ -1,0 +1,193 @@
+<div class="agent-dashboard-container">
+  <div class="navbar">
+    <h2>Agent Dashboard</h2>
+    <button class="btn btn-danger" (click)="logout()">Logout</button>
+  </div>
+
+  <div class="dashboard-content">
+    
+    <!-- SUCCESS & ERROR MESSAGES -->
+    <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+    <!-- LIST VIEW -->
+    <div *ngIf="viewMode === 'list'" class="card">
+      <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+        <h3>All Submitted Claims</h3>
+        <button class="btn btn-sm btn-info" (click)="refreshClaims()" [disabled]="isLoading">
+          🔄 Refresh
+        </button>
+      </div>
+
+      <div *ngIf="claims.length === 0" class="alert alert-warning">
+        No claims submitted yet.
+      </div>
+
+      <table class="table table-hover" *ngIf="claims.length > 0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Claim ID</th>
+            <th>User</th>
+            <th>Status</th>
+            <th>Total Est.</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let claim of claims; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>#{{ claim.id }}</td>
+            <td>{{ claim.user?.username || 'N/A' }}</td>
+
+            <td>
+              <span class="badge" 
+                    [ngClass]="{
+                      'badge-success': claim.status === 'APPROVED',
+                      'badge-danger': claim.status === 'DISAPPROVED',
+                      'badge-warning': claim.status === 'PENDING',
+                      'badge-secondary': !claim.status
+                    }">
+                {{ claim.status || 'Not Updated' }}
+              </span>
+            </td>
+            <td>
+              ₹{{ claim.totalEstimation | number:'1.2-2' }}
+            </td>
+            <td>
+              <button class="btn btn-sm btn-primary" (click)="viewClaimDetails(claim)">
+                👁️ VIEW
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- DETAIL VIEW -->
+    <div *ngIf="viewMode === 'details' && selectedClaim" class="card claim-details-card">
+      <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+        <h3>Claim #{{ selectedClaim.id }} - Details</h3>
+        <button class="btn btn-sm btn-secondary" (click)="closeClaimDetails()">✕ Close</button>
+      </div>
+
+      <div class="card-body">
+        
+        <!-- USER INFORMATION -->
+        <div class="section">
+          <h5>👤 User Information</h5>
+          <div class="row">
+            <div class="col-md-6">
+              <p><strong>Username:</strong> {{ selectedClaim.user?.username || 'N/A' }}</p>
+              <p><strong>Email:</strong> {{ selectedClaim.user?.email || 'N/A' }}</p>
+            </div>
+            <div class="col-md-6">
+              <p><strong>Contact:</strong> {{ selectedClaim.user?.contactNumber || 'N/A' }}</p>
+              <p><strong>Insurance No:</strong> {{ selectedClaim.user?.insuranceNumber || 'N/A' }}</p>
+            </div>
+          </div>
+          <p><strong>Vehicle Number:</strong> {{ selectedClaim.user?.vehicleNumber || 'N/A' }}</p>
+        </div>
+
+        <hr />
+
+        <!-- UPLOADED FILES -->
+        <div class="section">
+          <h5>📄 Uploaded Documents</h5>
+          
+          <!-- Image Preview -->
+          <div class="file-preview">
+            <h6>Damaged Vehicle Image:</h6>
+            <div *ngIf="imageUrl" class="image-container">
+              <img [src]="imageUrl" 
+                   alt="Damaged Vehicle" 
+                   class="img-fluid"
+                   style="max-width: 400px; max-height: 300px; border: 1px solid #ddd; border-radius: 5px;">
+            </div>
+            <div *ngIf="!imageUrl" class="alert alert-warning">
+              No image uploaded
+            </div>
+          </div>
+
+          <!-- PDF Preview -->
+          <div class="file-preview" style="margin-top: 20px;">
+            <h6>Calculation PDF:</h6>
+            <div *ngIf="pdfUrl" class="pdf-container">
+              <iframe [src]="pdfUrl"
+                      style="width: 100%; height: 500px; border: 1px solid #ddd; border-radius: 5px;"></iframe>
+              <br />
+              <a [href]="pdfUrl" target="_blank" download class="btn btn-sm btn-info">
+                📥 Download PDF
+              </a>
+            </div>
+            <div *ngIf="!pdfUrl" class="alert alert-warning">
+              No PDF uploaded
+            </div>
+          </div>
+        </div>
+
+        <hr />
+
+        <!-- PARTS DAMAGE ESTIMATION -->
+        <div class="section">
+          <h5>🔧 Parts Damage Estimation</h5>
+          
+          <div class="parts-list">
+            <div *ngFor="let part of claimParts; let i = index" class="part-row">
+              <div class="row align-items-center">
+                <div class="col-md-7">
+                  <input type="text" 
+                         class="form-control" 
+                         placeholder="Parts Name (e.g., Engine, Door, Window)"
+                         [(ngModel)]="part.partName">
+                </div>
+                <div class="col-md-4">
+                  <input type="number" 
+                         class="form-control" 
+                         placeholder="Amount (₹)"
+                         [(ngModel)]="part.amount"
+                         (change)="calculateTotal()">
+                </div>
+                <div class="col-md-1">
+                  <button class="btn btn-sm btn-danger" 
+                          *ngIf="claimParts.length > 1"
+                          (click)="removePartField(i)">
+                    ✕
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-sm btn-success" (click)="addPartField()" style="margin-top: 10px;">
+            ➕ Add Part
+          </button>
+        </div>
+
+        <hr />
+
+        <!-- TOTAL ESTIMATION -->
+        <div class="section">
+          <h5>💰 Total Estimation</h5>
+          <div class="alert alert-info" style="font-size: 18px; font-weight: bold;">
+            Total: ₹{{ totalEstimation | number:'1.2-2' }}
+          </div>
+        </div>
+
+        <hr />
+
+        <!-- ACTION BUTTONS -->
+        <div class="section">
+          <h5>Action</h5>
+          <button class="btn btn-success btn-lg" (click)="approveClaimWithParts()" style="margin-right: 10px;">
+            ✓ APPROVE
+          </button>
+          <button class="btn btn-danger btn-lg" (click)="disapproveClaimWithReason()">
+            ✕ DISAPPROVE
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

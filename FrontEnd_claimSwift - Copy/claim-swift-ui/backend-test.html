@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Connection Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        .test-box { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .success { background-color: #d4edda; color: #155724; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border-color: #f5c6cb; }
+        button { padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        pre { background-color: #f5f5f5; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔌 Backend Connection Test</h1>
+        
+        <div class="test-box">
+            <h3>1. Test Backend Server Connection</h3>
+            <button onclick="testBackend()">Test Backend at http://localhost:8080</button>
+            <pre id="backend-result">Click button to test...</pre>
+        </div>
+
+        <div class="test-box">
+            <h3>2. Test Get All Claims Endpoint</h3>
+            <button onclick="testAllClaims()">Test GET /api/claims/all</button>
+            <pre id="claims-result">Click button to test...</pre>
+        </div>
+
+        <div class="test-box">
+            <h3>3. Test Login Endpoint</h3>
+            <button onclick="testLogin()">Test POST /api/auth/login</button>
+            <pre id="login-result">Click button to test...</pre>
+        </div>
+    </div>
+
+    <script>
+        async function testBackend() {
+            const resultDiv = document.getElementById('backend-result');
+            resultDiv.textContent = '⏳ Testing...';
+            
+            try {
+                const response = await fetch('http://localhost:8080/api/claims/all', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                const text = await response.text();
+                resultDiv.parentElement.className = 'test-box success';
+                resultDiv.textContent = `✅ Backend is CONNECTED\n\nStatus: ${response.status}\nResponse:\n${text}`;
+            } catch (error) {
+                resultDiv.parentElement.className = 'test-box error';
+                resultDiv.textContent = `❌ Backend is NOT CONNECTED\n\nError: ${error.message}\n\nMake sure:\n1. Backend server is running on http://localhost:8080\n2. Check if Java/Spring Boot application is started`;
+            }
+        }
+
+        async function testAllClaims() {
+            const resultDiv = document.getElementById('claims-result');
+            resultDiv.textContent = '⏳ Testing /api/claims/all...';
+            
+            try {
+                const response = await fetch('http://localhost:8080/api/claims/all', {
+                    method: 'GET',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                
+                const data = await response.text();
+                resultDiv.parentElement.className = response.ok ? 'test-box success' : 'test-box error';
+                resultDiv.textContent = `Status: ${response.status}\n\nResponse:\n${data}`;
+            } catch (error) {
+                resultDiv.parentElement.className = 'test-box error';
+                resultDiv.textContent = `❌ Connection Error: ${error.message}`;
+            }
+        }
+
+        async function testLogin() {
+            const resultDiv = document.getElementById('login-result');
+            resultDiv.textContent = '⏳ Testing login...';
+            
+            try {
+                const response = await fetch('http://localhost:8080/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: 'test@test.com',
+                        password: 'test',
+                        role: 'USER'
+                    })
+                });
+                
+                const data = await response.text();
+                resultDiv.parentElement.className = response.ok ? 'test-box success' : 'test-box error';
+                resultDiv.textContent = `Status: ${response.status}\n\nResponse:\n${data}`;
+            } catch (error) {
+                resultDiv.parentElement.className = 'test-box error';
+                resultDiv.textContent = `❌ Connection Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>
